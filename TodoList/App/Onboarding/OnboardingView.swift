@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct OnboardingView: View {
+    @State var notificationHandler = NotificationPermissionHandler()
+    
     var body: some View {
         TabView {
             OnboardingTab(image: "checklist", title: "Welcomse to ToDoList", description: "A simple, beautiful way to manage your tasks and stay organized.", buttonLabel: "Continue"){
@@ -10,9 +12,11 @@ struct OnboardingView: View {
             OnboardingTab(image: "bell.badge", title: "Stay on Track",
                           description: "Enable notiifcations to get reminded about your tasks and never miss a deadline.",
                           buttonLabel: "Enable Notifications", onClick: {
-                
+                Task {
+                    await notificationHandler.requestPermission()
+                }
             }, secondButtonLabel: "Skip") {
-                    
+                
             }.tag(1)
             
             OnboardingTab(image: "checkmark.circle", title: "You're All Set",
