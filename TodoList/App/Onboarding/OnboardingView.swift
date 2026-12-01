@@ -2,11 +2,13 @@ import SwiftUI
 
 struct OnboardingView: View {
     @State var notificationHandler = NotificationPermissionHandler()
-    
+    @State var selectedPage = 0
     var body: some View {
-        TabView {
+        TabView(selection: $selectedPage) {
             OnboardingTab(image: "checklist", title: "Welcomse to ToDoList", description: "A simple, beautiful way to manage your tasks and stay organized.", buttonLabel: "Continue"){
-                
+                withAnimation {
+                    selectedPage = 1
+                }
             }.tag(0)
             
             OnboardingTab(image: "bell.badge", title: "Stay on Track",
@@ -16,13 +18,15 @@ struct OnboardingView: View {
                     await notificationHandler.requestPermission()
                 }
             }, secondButtonLabel: "Skip") {
-                
+                withAnimation {
+                    selectedPage = 2
+                }
             }.tag(1)
             
             OnboardingTab(image: "checkmark.circle", title: "You're All Set",
                           description: "Start adding tasks and take control of your day.",
                           buttonLabel: "Get Started"){
-                
+               //TODO
             }.tag(2)
         }
         .tabViewStyle(.page)
@@ -73,7 +77,9 @@ struct OnboardingTab: View {
             }
             
             if let secondButtonLabel {
-                Button(action: onClick)  {
+                Button(action: {
+                    onSecondButtonClick?()
+                    })  {
                     Text(secondButtonLabel)
                         .font(.title3)
                         .foregroundStyle(.red)
